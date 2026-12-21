@@ -1,0 +1,19 @@
+# جداول الكلمات المولّدة بتسمّي مفاتيح curses زي KEY_A1، والقيمة مسار استيراد
+# بايثون (curses.KEY_A1). gitleaks بيقرا الاسم اللي فيه KEY كأنه مفتاح سرّي،
+# والتنبيه بيرجع كل أسبوع من تاريخ الـcommit اللي الجدول دخل فيه.
+#
+# الاستثناء هنا على القاعدة نفسها، وشرطين مع بعض (condition = "AND"): الملف
+# المولّد، والقيمة نفسها مسار استيراد (حروف وأرقام ونقط). قيمة سرّية حقيقية في
+# نفس الملف مش هتتحقق فيها، فبتفضل تتنشر — وده اللي بيمنع إن مفتاح يتخبّى جوه
+# الجدول. مفيش استثناء على المسار لوحده.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "generated word table: the value is a Python import path, not a secret"
+condition = "AND"
+paths = ['''^stdfull_funcs.py$''']
+regexes = ['''^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)+$''']
